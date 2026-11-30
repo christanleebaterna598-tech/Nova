@@ -1,0 +1,3 @@
+// Your first NOVA program
+show#"Hello, world!"#
+show#"Welcome to NOVA!"#
