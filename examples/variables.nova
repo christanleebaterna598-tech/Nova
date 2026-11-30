@@ -1,0 +1,6 @@
+// Variables and expressions
+let#name#="NOVA"#
+let#release_year#=2026#
+show#"Welcome to " + name#
+show#release_year#
+show#10 + 5 * 2#
