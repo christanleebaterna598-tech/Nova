@@ -2,92 +2,104 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Roblox-inspired startup animation — preview</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Roblox-inspired startup animation — smooth preview</title>
 <style>
-:root{color-scheme:dark;--white:#f7f7f7}
+:root{color-scheme:dark}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;font-family:Arial,Helvetica,sans-serif}
-body{display:grid;place-items:center}
-#stage{position:relative;width:100vw;height:100svh;min-height:360px;background:#000;overflow:hidden;isolation:isolate}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}
+body{display:grid;place-items:center;font-family:Arial,Helvetica,sans-serif}
+#stage{position:relative;width:100vw;height:100vh;height:100svh;min-height:320px;background:#000;overflow:hidden;isolation:isolate}
 #art{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.triangle{fill:var(--white);transform-box:fill-box;transform-origin:50% 100%}
-#whole{opacity:0;transform:translateY(36vh) scale(.12)}
+.piece{fill:#f7f7f7;transform-box:fill-box;transform-origin:center}
+#whole{opacity:0;transform-box:fill-box;transform-origin:center}
 #left,#center,#right{opacity:0}
-#ball{opacity:0;transform:scale(.08)}
-#mark{opacity:0;transform:scale(.55) rotate(-18deg)}
-#word{opacity:0;letter-spacing:.34em;transform:translateY(12px)}
-#whole.grow{animation:grow 1.65s cubic-bezier(.18,.78,.2,1) forwards}
-#whole.hide{opacity:0;transition:opacity .12s}
-#left.split{animation:leftUp .82s cubic-bezier(.2,.8,.2,1) forwards}
-#center.split{animation:centerUp .82s cubic-bezier(.2,.8,.2,1) forwards}
-#right.split{animation:rightUp .82s cubic-bezier(.2,.8,.2,1) forwards}
-#ball.form{animation:ballForm .62s cubic-bezier(.2,.8,.2,1) forwards}
-#ball.toMark{animation:ballToMark .58s cubic-bezier(.2,.8,.2,1) forwards}
-#mark.reveal{animation:markReveal .65s cubic-bezier(.16,.8,.2,1) forwards}
-#word.reveal{animation:wordReveal .65s .16s ease-out forwards}
-@keyframes grow{0%{opacity:0;transform:translateY(36vh) scale(.12)}12%{opacity:1}100%{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes leftUp{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:1;transform:translate(-6vw,-22vh) rotate(-24deg)}}
-@keyframes centerUp{0%{opacity:1;transform:translate(0,0)}100%{opacity:1;transform:translate(0,-26vh) scale(.8)}}
-@keyframes rightUp{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:1;transform:translate(6vw,-22vh) rotate(24deg)}}
-@keyframes ballForm{0%{opacity:0;transform:translateY(-20vh) scale(.15);border-radius:35%}55%{opacity:1;transform:translateY(-7vh) scale(1.12);border-radius:50%}100%{opacity:1;transform:translateY(0) scale(1);border-radius:50%}}
-@keyframes ballToMark{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.28) rotate(45deg)}}
-@keyframes markReveal{0%{opacity:0;transform:scale(.55) rotate(-18deg)}70%{opacity:1;transform:scale(1.08) rotate(4deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
-@keyframes wordReveal{to{opacity:1;letter-spacing:.12em;transform:translateY(0)}}
-#ball{position:absolute;width:min(14vw,92px);height:min(14vw,92px);min-width:54px;min-height:54px;left:50%;top:50%;margin:-7vw 0 0 -7vw;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#ddd 42%,#8d8d8d 100%);box-shadow:0 0 44px #fff5}
-#logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:18px;white-space:nowrap}
-#mark{width:clamp(54px,10vw,94px);height:clamp(54px,10vw,94px);background:var(--white);position:relative;display:block}
+#ball{position:absolute;width:clamp(58px,13vw,104px);aspect-ratio:1;left:50%;top:50%;border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.2);background:radial-gradient(circle at 32% 26%,#fff 0,#e8e8e8 40%,#929292 100%);box-shadow:0 0 48px #ffffff35}
+#logo{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:clamp(12px,2.4vw,22px);white-space:nowrap;transform:translate(-50%,-50%)}
+#mark{width:clamp(54px,10vw,94px);height:clamp(54px,10vw,94px);background:#f7f7f7;position:relative;opacity:0;transform:scale(.65) rotate(-18deg)}
 #mark:after{content:"";position:absolute;width:35%;height:35%;background:#000;left:32.5%;top:32.5%}
-#word{color:#fff;font-weight:900;font-size:clamp(27px,6vw,56px)}
-#replay{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);border:1px solid #555;background:#111;color:#ddd;border-radius:999px;padding:10px 18px;font-size:13px;letter-spacing:.04em;cursor:pointer;opacity:.0;transition:opacity .3s}
-#replay.show{opacity:1}
-#note{position:absolute;top:20px;left:0;right:0;text-align:center;color:#777;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:0;transition:opacity .4s}
-#note.show{opacity:.7}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+#word{color:#fff;font-weight:900;font-size:clamp(27px,6vw,56px);letter-spacing:.3em;opacity:0;transform:translateY(12px)}
+#note{position:absolute;top:20px;left:0;right:0;text-align:center;color:#777;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:0}
+#replay{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid #555;background:#111;color:#ddd;border-radius:999px;padding:11px 19px;font-size:13px;letter-spacing:.04em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .35s ease}
+#replay.show{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){#replay{transition:none}}
 </style>
 </head>
 <body>
 <main id="stage" aria-label="Animated startup preview">
 <div id="note">A community comes together</div>
 <svg id="art" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-<g id="whole"><path class="triangle" d="M500 115 L760 570 L240 570 Z"/></g>
-<g id="pieces">
-<path id="left" class="triangle" d="M240 570 L500 570 L500 500 L420 430 Z"/>
-<path id="center" class="triangle" d="M420 430 L500 570 L580 430 L500 290 Z"/>
-<path id="right" class="triangle" d="M500 570 L760 570 L580 430 L500 500 Z"/>
-</g>
+ <g id="whole"><path class="piece" d="M500 115 L760 570 L240 570 Z"/></g>
+ <g id="pieces">
+  <path id="left" class="piece" d="M240 570 L500 570 L500 500 L420 430 Z"/>
+  <path id="center" class="piece" d="M420 430 L500 570 L580 430 L500 290 Z"/>
+  <path id="right" class="piece" d="M500 570 L760 570 L580 430 L500 500 Z"/>
+ </g>
 </svg>
 <div id="ball"></div>
 <div id="logo"><span id="mark"></span><span id="word">ROBLOX</span></div>
 <button id="replay" type="button">↻ Replay animation</button>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-let runId=0;
-async function play(){
- const id=++runId;
- ["whole","left","center","right","ball","mark","word"].forEach(x=>$(x).setAttribute("class",x==="whole"?"":""));
- $("whole").style.opacity=0;$("left").style.opacity=0;$("center").style.opacity=0;$("right").style.opacity=0;
- $("ball").className="";$("mark").className="";$("word").className="";
- $("ball").style.opacity=0;$("mark").style.opacity=0;$("word").style.opacity=0;
- $("replay").classList.remove("show");$("note").classList.remove("show");
- await wait(450);if(id!==runId)return;
- $("whole").classList.add("grow");
- await wait(1750);if(id!==runId)return;
- $("whole").classList.add("hide");
- ["left","center","right"].forEach(x=>{$(x).style.opacity=1;$(x).classList.add("split")});
- await wait(780);if(id!==runId)return;
- ["left","center","right"].forEach(x=>$(x).style.opacity=0);
- $("ball").classList.add("form");
- await wait(750);if(id!==runId)return;
- $("ball").classList.add("toMark");
- await wait(560);if(id!==runId)return;
- $("mark").classList.add("reveal");$("word").classList.add("reveal");
- await wait(850);if(id!==runId)return;
- $("note").classList.add("show");$("replay").classList.add("show");
+const el=id=>document.getElementById(id);
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+let active=[];
+let run=0;
+function motion(node,frames,duration,easing="cubic-bezier(.22,.75,.2,1)"){
+ const a=node.animate(frames,{duration,easing,fill:"forwards"});
+ active.push(a);
+ return a.finished.catch(()=>{});
 }
-$("replay").addEventListener("click",play);
+function reset(){
+ active.forEach(a=>a.cancel());active=[];
+ ["whole","left","center","right"].forEach(id=>{
+  const n=el(id);n.style.opacity="0";n.style.transform="none";
+ });
+ el("ball").style.opacity="0";el("ball").style.transform="translate(-50%,-50%) scale(.2)";
+ el("mark").style.opacity="0";el("mark").style.transform="scale(.65) rotate(-18deg)";
+ el("word").style.opacity="0";el("word").style.transform="translateY(12px)";el("word").style.letterSpacing=".3em";
+ el("note").style.opacity="0";el("replay").classList.remove("show");
+}
+async function play(){
+ const token=++run;reset();
+ const valid=()=>token===run;
+ await sleep(350);if(!valid())return;
+ const whole=el("whole");whole.style.opacity="1";
+ await motion(whole,[
+  {transform:"translateY(185px) scale(.12)",opacity:0},
+  {transform:"translateY(0) scale(1)",opacity:1}
+ ],1700,"cubic-bezier(.16,.82,.22,1)");
+ if(!valid())return;
+ // The triangle separates briefly, then all three pieces glide back together.
+ whole.style.opacity="0";
+ const parts=["left","center","right"].map(el);
+ parts.forEach(p=>p.style.opacity="1");
+ await Promise.all([
+  motion(parts[0],[{transform:"translate(0,0) rotate(0)"},{transform:"translate(-38px,-34px) rotate(-8deg)"},{transform:"translate(0,0) rotate(0)"}],1450),
+  motion(parts[1],[{transform:"translate(0,0) scale(1)"},{transform:"translate(0,-42px) scale(.94)"},{transform:"translate(0,0) scale(1)"}],1450),
+  motion(parts[2],[{transform:"translate(0,0) rotate(0)"},{transform:"translate(38px,-34px) rotate(8deg)"},{transform:"translate(0,0) rotate(0)"}],1450)
+ ]);
+ if(!valid())return;
+ parts.forEach(p=>p.style.opacity="0");
+ const ball=el("ball");
+ await motion(ball,[
+  {opacity:0,transform:"translate(-50%,-50%) scale(.15)"},
+  {opacity:1,transform:"translate(-50%,-50%) scale(1.12)",offset:.72},
+  {opacity:1,transform:"translate(-50%,-50%) scale(1)"}
+ ],850,"cubic-bezier(.2,.8,.2,1)");
+ if(!valid())return;
+ await Promise.all([
+  motion(ball,[{opacity:1,transform:"translate(-50%,-50%) scale(1)"},{opacity:0,transform:"translate(-50%,-50%) scale(1.35)"}],520),
+  motion(el("mark"),[{opacity:0,transform:"scale(.55) rotate(-18deg)"},{opacity:1,transform:"scale(1.08) rotate(4deg)",offset:.72},{opacity:1,transform:"scale(1) rotate(0)"}],650)
+ ]);
+ if(!valid())return;
+ await motion(el("word"),[{opacity:0,transform:"translateY(12px)",letterSpacing:".3em"},{opacity:1,transform:"translateY(0)",letterSpacing:".12em"}],650,"cubic-bezier(.2,.75,.2,1)");
+ if(!valid())return;
+ await sleep(250);if(!valid())return;
+ el("note").style.opacity=".7";el("replay").classList.add("show");
+}
+el("replay").addEventListener("click",play);
 play();
 </script>
 </body>
